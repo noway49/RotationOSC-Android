@@ -12,6 +12,7 @@ android.permissions = INTERNET,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE
 android.archs = arm64-v8a
 android.ndk = 25b
 android.allow_backup = True
+android.build_tools = 34.0.0
 
 [buildozer]
 log_level = 2
