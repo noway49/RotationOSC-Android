@@ -5,7 +5,7 @@ package.domain = org.noway
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 1.0
-requirements = python3==3.11.5,kivy==2.3.0,python-osc
+requirements = python3==3.10.14,kivy==2.3.0,python-osc
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE
