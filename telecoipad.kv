@@ -1,0 +1,301 @@
+<IpadView>:
+    txt_rot1: txt_rot1
+    txt_adresseipad1: txt_adresseipad1
+    txt_adresseipad2: txt_adresseipad2
+    intxt_adresseipMS: intxt_adresseipMS
+    txt_vitesse: txt_vitesse
+    bouton1: bouton1
+    bouton3: bouton3
+    bouton5: bouton5
+    bouton7: bouton7
+    bouton8: bouton8
+    bouton_ip: bouton_ip
+    btn_chase1_go: btn_chase1_go
+    btn_chase2_go: btn_chase2_go
+    btn_sync1_go: btn_sync1_go
+    btn_sync2_go: btn_sync2_go
+    btn_sync3_go: btn_sync3_go
+    btn_sync4_go: btn_sync4_go
+    btn_hyb1_go: btn_hyb1_go
+    btn_hyb2_go: btn_hyb2_go
+    btn_hyb3_go: btn_hyb3_go
+    btn_hyb4_go: btn_hyb4_go
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 6
+        padding: 8, 8, 8, 8
+        canvas.before:
+            Color:
+                rgba: .09, .05, 0.3, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+
+        # --- BARRE IP & CONNEXION FIXE EN HAUT ---
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 6
+            size_hint_y: None
+            height: '82dp'
+
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: 4
+                size_hint_x: 0.42
+                ColorORANGELabel:
+                    id: txt_adresseipad1
+                    text: 'Tel: ?'
+                    font_size: '13sp'
+                ColorORANGELabel:
+                    id: txt_adresseipad2
+                    text: 'En attente...'
+                    font_size: '13sp'
+
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: 4
+                size_hint_x: 0.38
+                ColorORANGELabel:
+                    text: 'IP Python:'
+                    font_size: '13sp'
+                    size_hint_y: 0.45
+                TextInput:
+                    id: intxt_adresseipMS
+                    text: '192.168.1.18'
+                    font_size: '15sp'
+                    size_hint_y: 0.55
+                    write_tab: False
+                    multiline: False
+
+            GrayButton:
+                id: bouton_ip
+                text: "Valid\nIP"
+                halign: 'center'
+                background_color: "#cd5c5c"
+                size_hint_x: 0.20
+                on_press: root.action_ip()
+
+        # --- ZONE DÉFILANTE POUR ÉCRAN VERTICAL TÉLÉPHONE ---
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+            bar_width: '8dp'
+
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: '8dp'
+                padding: 2, 4, 2, 16
+                size_hint_y: None
+                height: self.minimum_height
+
+                # --- ROTATIONS 1, 2, 3 ---
+                SectionLabel:
+                    id: txt_rot1
+                    text: "ROTATIONS CONTINUES"
+
+                Row2Btn:
+                    GrayButton:
+                        id: bouton1
+                        text: "GO Rot 1"
+                        on_press: root.action_clic1()
+                    GrayButton:
+                        text: "Stop Rot 1"
+                        background_color: "#0065EF"
+                        on_press: root.action_clic2()
+
+                Row2Btn:
+                    GrayButton:
+                        id: bouton3
+                        text: "GO Rot 2"
+                        on_press: root.action_clic3()
+                    GrayButton:
+                        text: "Stop Rot 2"
+                        background_color: "#0065EF"
+                        on_press: root.action_clic4()
+
+                Row2Btn:
+                    GrayButton:
+                        id: bouton5
+                        text: "GO Rot 3"
+                        on_press: root.action_clic5()
+                    GrayButton:
+                        text: "Stop Rot 3"
+                        background_color: "#0065EF"
+                        on_press: root.action_clic6()
+
+                # --- VITESSE GLOBALE ---
+                SectionLabel:
+                    id: txt_vitesse
+                    text: "Vitesse"
+
+                Row2Btn:
+                    GrayButton:
+                        id: bouton7
+                        text: "- Vite"
+                        font_size: '24sp'
+                        on_press: root.action_clic7()
+                    GrayButton:
+                        id: bouton8
+                        text: "+ Vite"
+                        font_size: '24sp'
+                        background_color: "#0065EF"
+                        on_press: root.action_clic8()
+
+                # --- CHASERS PARCOURS 1 & 2 ---
+                SectionLabel:
+                    text: "CHASERS PARCOURS (1 & 2)"
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_chase1_go
+                        text: "GO Chase 1"
+                        on_press: root.envoyer_cmd("/chase/1", 1)
+                    GrayButton:
+                        text: "Stop Chase 1"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/chase/1", 0)
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_chase2_go
+                        text: "GO Chase 2"
+                        on_press: root.envoyer_cmd("/chase/2", 1)
+                    GrayButton:
+                        text: "Stop Chase 2"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/chase/2", 0)
+
+                # --- CHASERS SYNCHRO AUDIO (1 à 4) ---
+                SectionLabel:
+                    text: "CHASERS SYNCHRO AUDIO (1 à 4)"
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_sync1_go
+                        text: "GO Sync 1"
+                        on_press: root.envoyer_cmd("/sync/1", 1)
+                    GrayButton:
+                        text: "Stop Sync 1"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/sync/1", 0)
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_sync2_go
+                        text: "GO Sync 2"
+                        on_press: root.envoyer_cmd("/sync/2", 1)
+                    GrayButton:
+                        text: "Stop Sync 2"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/sync/2", 0)
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_sync3_go
+                        text: "GO Sync 3"
+                        on_press: root.envoyer_cmd("/sync/3", 1)
+                    GrayButton:
+                        text: "Stop Sync 3"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/sync/3", 0)
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_sync4_go
+                        text: "GO Sync 4"
+                        on_press: root.envoyer_cmd("/sync/4", 1)
+                    GrayButton:
+                        text: "Stop Sync 4"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/sync/4", 0)
+
+                BoxLayout:
+                    size_hint_y: None
+                    height: '52dp'
+                    GrayButton:
+                        text: "STOP USB WING"
+                        background_color: "#E12C48"
+                        color: 1, 1, 1, 1
+                        on_press: root.envoyer_cmd("/usb/stop", 1)
+
+                # --- CHASERS HYBRIDES PAS-À-PAS (1 à 4) ---
+                SectionLabel:
+                    text: "CHASERS HYBRIDES PAS-À-PAS (1 à 4)"
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_hyb1_go
+                        text: "GO Hyb 1"
+                        on_press: root.envoyer_cmd("/hyb/1", 1)
+                    GrayButton:
+                        text: "Stop Hyb 1"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/hyb/1", 0)
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_hyb2_go
+                        text: "GO Hyb 2"
+                        on_press: root.envoyer_cmd("/hyb/2", 1)
+                    GrayButton:
+                        text: "Stop Hyb 2"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/hyb/2", 0)
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_hyb3_go
+                        text: "GO Hyb 3"
+                        on_press: root.envoyer_cmd("/hyb/3", 1)
+                    GrayButton:
+                        text: "Stop Hyb 3"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/hyb/3", 0)
+
+                Row2Btn:
+                    GrayButton:
+                        id: btn_hyb4_go
+                        text: "GO Hyb 4"
+                        on_press: root.envoyer_cmd("/hyb/4", 1)
+                    GrayButton:
+                        text: "Stop Hyb 4"
+                        background_color: "#0065EF"
+                        on_press: root.envoyer_cmd("/hyb/4", 0)
+
+
+<Row2Btn@BoxLayout>:
+    orientation: 'horizontal'
+    spacing: '10dp'
+    size_hint_y: None
+    height: '54dp'
+
+<SectionLabel@Label>:
+    font_size: '18sp'
+    bold: True
+    color: .9, .3, .0, 1
+    size_hint_y: None
+    height: '34dp'
+    canvas.before:
+        Color:
+            rgba: 0.09, 0.05, 0.8, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<ColorORANGELabel@Label>:
+    color: 0, 0, 0, 1
+    bold: True
+    canvas.before:
+        Color:
+            rgba: .9, .3, .0, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<GrayButton@Button>:
+    color: 0, 0, 0, 1
+    bold: True
+    font_size: '17sp'
+    background_normal: ''
+    background_color: .8, .8, 0, 1
