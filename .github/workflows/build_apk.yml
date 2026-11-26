@@ -7,28 +7,32 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Installer Java et les outils système Android
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses-dev libtinfo6 cmake libffi-dev libssl-dev automake
 
       - name: Installer Buildozer et Cython
         run: |
-          pip3 install --upgrade pip
-          pip3 install buildozer cython==0.29.36
+          pip3 install --upgrade pip --break-system-packages
+          pip3 install --break-system-packages buildozer cython==0.29.36
 
       - name: Compiler l'APK Android
         run: |
           yes | buildozer android debug
 
       - name: Publier l'APK généré
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
+        with:
+          name: RotationOSC-Android-APK
+          path: bin/*.apk
+
         with:
           name: RotationOSC-Android-APK
           path: bin/*.apk
