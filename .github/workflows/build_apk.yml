@@ -32,7 +32,3 @@ jobs:
         with:
           name: RotationOSC-Android-APK
           path: bin/*.apk
-
-        with:
-          name: RotationOSC-Android-APK
-          path: bin/*.apk
