@@ -21,16 +21,16 @@ jobs:
       - name: Installer Java et les outils système Android
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake ccache
 
-      - name: Installer Buildozer et Cython compatibles
+      - name: Installer Buildozer et Cython
         run: |
           python -m pip install "pip<24.1" "setuptools<70" wheel
-          pip install buildozer cython==0.29.36
+          pip install buildozer==1.5.0 cython==0.29.36
 
       - name: Compiler l'APK Android
         run: |
-          yes | buildozer android debug
+          buildozer -v android debug
 
       - name: Publier l'APK généré
         uses: actions/upload-artifact@v6
