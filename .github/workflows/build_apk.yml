@@ -30,8 +30,8 @@ jobs:
 
       - name: Compiler l'APK Android
         run: |
-          buildozer android accept-sdk-license || true
-          buildozer -v android debug
+          set +o pipefail
+          yes | buildozer -v android debug
 
       - name: Publier l'APK généré
         uses: actions/upload-artifact@v6
