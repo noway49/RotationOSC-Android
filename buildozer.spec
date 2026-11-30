@@ -4,7 +4,7 @@ package.name = rotationosc
 package.domain = org.noway
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
-version = 1.0
+version = 1.1
 requirements = hostpython3==3.10.14,python3==3.10.14,kivy==2.3.0,python-osc
 orientation = portrait
 fullscreen = 0
