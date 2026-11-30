@@ -262,7 +262,16 @@
                         text: "Stop Hyb 4"
                         background_color: "#0065EF"
                         on_press: root.envoyer_cmd("/hyb/4", 0)
+                # --- GROUPES DE DELAYS (3 BUS, 4 MATRICES, 2 MAINS) ---
+                SectionLabel:
+                    text: "GROUPES DE DELAYS (0.01 ms)"
 
+                BoxLayout:
+                    id: box_groupes_delays
+                    orientation: 'vertical'
+                    spacing: '6dp'
+                    size_hint_y: None
+                    height: self.minimum_height
 
 <Row2Btn@BoxLayout>:
     orientation: 'horizontal'
