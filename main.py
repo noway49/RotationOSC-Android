@@ -9,28 +9,45 @@ import socket
 from pythonosc import dispatcher, osc_server, udp_client
 
 
-def obtenir_ip_locale():
+def obtenir_ip_locale(ip_cible="192.168.1.18"):
+    # 1. Cible directement l'IP du Raspberry Pi sur le réseau local (fonctionne hors-ligne)
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
-        s.connect(("8.8.8.8", 80))
-        ip_locale = s.getsockname()[0]
+        s.connect((ip_cible, 3004))
+        ip_locale = next(iter(s.getsockname()), "127.0.0.1")
+        if ip_locale and not ip_locale.startswith("127."):
+            return ip_locale
     except Exception:
-        ip_locale = "127.0.0.1"
+        pass
     finally:
         s.close()
-    return ip_locale
+
+    # 2. Secours : recherche d'une interface réseau locale IPv4 non-loopback
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            sockaddr = next(reversed(info), None)
+            if isinstance(sockaddr, tuple):
+                ip = next(iter(sockaddr), "")
+                if ip and not ip.startswith("127."):
+                    return ip
+    except Exception:
+        pass
+    return "127.0.0.1"
 
 
 class IpadView(BoxLayout):
     PORT_ROT = 3004
     PYTHON_PORT = 3008
     _timer_rep = None
+    _lbls_delays_tel = {}
+    _btns_onoff_tel = {}
 
     def __init__(self, **kwargs):
         super(IpadView, self).__init__(**kwargs)
         self.ip_python = self.intxt_adresseipMS.text.strip()
+        ip_tel = obtenir_ip_locale(self.ip_python)
         self.client = udp_client.SimpleUDPClient(self.ip_python, self.PORT_ROT)
-        self.txt_adresseipad1.text = f"Tel: {obtenir_ip_locale()}"
+        self.txt_adresseipad1.text = f"Tel: {ip_tel}"
 
         disp = dispatcher.Dispatcher()
         disp.map("*", self.message_handler)
@@ -39,10 +56,7 @@ class IpadView(BoxLayout):
         t.start()
 
         Clock.schedule_once(lambda dt: self.construire_groupes_delays(), 0.1)
-        self.client.send_message("/ipadip", obtenir_ip_locale())
-
-    _lbls_delays_tel = {}
-    _btns_onoff_tel = {}
+        self.client.send_message("/ipadip", ip_tel)
 
     def construire_groupes_delays(self):
         conteneur = self.ids.get("box_groupes_delays")
@@ -52,15 +66,15 @@ class IpadView(BoxLayout):
         self._btns_onoff_tel = {}
 
         groupes = [
-            ("GpBus 1", "/delaygrp/bus/1"),
-            ("GpBus 2", "/delaygrp/bus/2"),
-            ("GpBus 3", "/delaygrp/bus/3"),
-            ("GpMX 1", "/delaygrp/mtx/1"),
-            ("GpMX 2", "/delaygrp/mtx/2"),
-            ("GpMX 3", "/delaygrp/mtx/3"),
-            ("GpMX 4", "/delaygrp/mtx/4"),
-            ("GpMain 1", "/delaygrp/main/1"),
-            ("GpMain 2", "/delaygrp/main/2"),
+            ("Bus 1", "/delaygrp/bus/1"),
+            ("Bus 2", "/delaygrp/bus/2"),
+            ("Bus 3", "/delaygrp/bus/3"),
+            ("MX 1", "/delaygrp/mtx/1"),
+            ("MX 2", "/delaygrp/mtx/2"),
+            ("MX 3", "/delaygrp/mtx/3"),
+            ("MX 4", "/delaygrp/mtx/4"),
+            ("Main 1", "/delaygrp/main/1"),
+            ("Main 2", "/delaygrp/main/2"),
         ]
         for nom, addr in groupes:
             row = BoxLayout(orientation='horizontal', spacing=4, size_hint_y=None, height='50dp')
@@ -105,8 +119,10 @@ class IpadView(BoxLayout):
     def action_ip(self):
         self.bouton_ip.background_color = "#cd5c5c"
         self.ip_python = self.intxt_adresseipMS.text.strip()
+        ip_tel = obtenir_ip_locale(self.ip_python)
+        self.txt_adresseipad1.text = f"Tel: {ip_tel}"
         self.client = udp_client.SimpleUDPClient(self.ip_python, self.PORT_ROT)
-        self.client.send_message("/ipadip", obtenir_ip_locale())
+        self.client.send_message("/ipadip", ip_tel)
 
     def envoyer_cmd(self, adresse, valeur):
         try:
@@ -127,7 +143,7 @@ class IpadView(BoxLayout):
         Clock.schedule_once(lambda dt: self._maj_ui_osc(address, *args))
 
     def _maj_ui_osc(self, address, *args):
-        val = args[ 0 ] if args else None
+        val = next(iter(args), None)
         coul_on = "#cd5c5c"
         coul_off = "#568203"
         correspondances = {
@@ -153,16 +169,19 @@ class IpadView(BoxLayout):
             self.txt_adresseipad2.text = f"OK: {val}"
         elif address == "/pythonip" and val == self.ip_python:
             self.bouton_ip.background_color = "#568203"
+
         if address.startswith("/delaygrp/") and address.endswith("/val") and len(args) >= 2:
             base_addr = address[:-4]
-            ms_val = float(args[ 0 ])
-            est_on = int(args[ 1 ]) == 1
+            it_args = iter(args)
+            ms_val = float(next(it_args, 0.0))
+            est_on = int(next(it_args, 1)) == 1
             if base_addr in self._lbls_delays_tel:
                 self._lbls_delays_tel[base_addr].text = f"{ms_val:.2f} ms"
             if base_addr in self._btns_onoff_tel:
                 b = self._btns_onoff_tel[base_addr]
                 b.text = "ON" if est_on else "OFF"
                 b.background_color = "#2CE154" if est_on else "#E12C48"
+
 
 class TelecoIpadApp(App):
     def build(self):
