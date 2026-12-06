@@ -1,2 +1,2 @@
 # RotationOSC-Android
-remplace l'autre télécommande sur android du programme ChaseRotationOSC
+télécommande sur android du programme Spatial Wing/ ChaseRotationOSC
